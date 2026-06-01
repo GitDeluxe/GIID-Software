@@ -1,0 +1,19 @@
+{
+  "$schema": "https://unpkg.com/@changesets/config@3.0.0/schema.json",
+  "changelog": ["@changesets/changelog-github", { "repo": "giid-fr/mnemo" }],
+  "commit": false,
+  "fixed": [],
+  "linked": [
+    [
+      "@giid/lain-mnemo",
+      "@giid/lain-mnemo-client",
+      "@giid/lain-mnemo-embeddings",
+      "@giid/lain-mnemo-inspector",
+      "mnemo"
+    ]
+  ],
+  "access": "public",
+  "baseBranch": "main",
+  "updateInternalDependencies": "patch",
+  "ignore": ["@giid/mnemo-docs", "@giid/mnemo-playground"]
+}

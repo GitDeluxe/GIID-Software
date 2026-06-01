@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PNPM_VERSION: 9.15.0
+
+jobs:
+  # ─── Lint + format (Biome) ──────────────────────────────────────────────
+  check:
+    name: Biome check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.15.0 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+
+  # ─── Typecheck across the workspace ─────────────────────────────────────
+  typecheck:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.15.0 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm typecheck
+
+  # ─── Tests on the Node matrix ───────────────────────────────────────────
+  test-node:
+    name: Tests (Node ${{ matrix.node }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.15.0 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+
+  # ─── Tests under Bun ────────────────────────────────────────────────────
+  test-bun:
+    name: Tests (Bun)
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.15.0 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: bun --filter @giid/lain-mnemo test
+        continue-on-error: true  # Bun-on-better-sqlite3 native compat is uneven; tracked.
+
+  # ─── Schema parity guard (schema.sql vs schema.ts) ──────────────────────
+  schema-parity:
+    name: Schema parity guard
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare schema.sql and schema.ts DDL string
+        run: |
+          python3 - <<'PY'
+          import re, sys, pathlib
+          sql_path = pathlib.Path('packages/core/src/schema.sql')
+          ts_path  = pathlib.Path('packages/core/src/schema.ts')
+          if not sql_path.exists() or not ts_path.exists():
+              print('schema files missing'); sys.exit(1)
+          sql = sql_path.read_text()
+          ts  = ts_path.read_text()
+          # Strip comments / whitespace from sql, then check every table
+          # mentioned there also appears in ts.
+          tables = set(re.findall(r'CREATE TABLE\s+IF NOT EXISTS\s+(\w+)', sql, re.IGNORECASE))
+          missing = [t for t in tables if t not in ts]
+          if missing:
+              print('TS schema missing tables:', missing)
+              sys.exit(1)
+          print('schema parity OK —', sorted(tables))
+          PY

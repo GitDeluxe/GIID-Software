@@ -1,0 +1,42 @@
+Mnemo — core engine (`@giid/lain-mnemo`)
+Copyright (C) 2026 Grégory Lucry / GIID
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for more
+details.
+
+You should have received a copy of the GNU Affero General Public License along
+with this program. If not, see <https://www.gnu.org/licenses/agpl-3.0.html>.
+
+================================================================================
+SCOPE
+================================================================================
+
+The AGPL-3.0 covers the contents of:
+  - packages/core/        (@giid/lain-mnemo)
+
+Other packages in this monorepo (client SDK, embeddings adapters, CLI,
+inspector) are released under the MIT License — see LICENSE-MIT.
+
+================================================================================
+FULL LICENSE TEXT
+================================================================================
+
+The canonical full text of the GNU AGPL v3.0 is reproduced verbatim from:
+
+  https://www.gnu.org/licenses/agpl-3.0.txt
+
+To materialise it locally, run one of:
+
+  curl -fsSL https://www.gnu.org/licenses/agpl-3.0.txt -o LICENSE.AGPL.txt
+  Invoke-WebRequest https://www.gnu.org/licenses/agpl-3.0.txt -OutFile LICENSE.AGPL.txt
+
+Both this header and the fetched LICENSE.AGPL.txt together constitute the
+license notice. Distributors MUST ship both files (or the equivalent full text
+embedded inline) when redistributing the core package.

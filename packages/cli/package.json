@@ -1,0 +1,45 @@
+{
+  "name": "mnemo",
+  "version": "0.1.0",
+  "description": "Mnemo CLI — init, inspect, recall, audit, export. Part of @giid/lain-*.",
+  "keywords": ["mnemo", "lain", "giid", "cli", "ai-memory"],
+  "homepage": "https://mnemo.giid.fr",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/giid-fr/mnemo.git",
+    "directory": "packages/cli"
+  },
+  "license": "MIT",
+  "author": "Grégory Lucry <greg@giid.fr> (https://giid.fr)",
+  "type": "module",
+  "bin": {
+    "mnemo": "./dist/index.js"
+  },
+  "files": ["dist", "README.md"],
+  "publishConfig": { "access": "public", "provenance": true },
+  "engines": { "node": ">=20.10.0" },
+  "scripts": {
+    "build": "tsup && node scripts/copy-inspector-assets.mjs",
+    "dev": "tsup --watch",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist .turbo coverage"
+  },
+  "dependencies": {
+    "@giid/lain-mnemo": "workspace:*",
+    "@giid/lain-mnemo-client": "workspace:*",
+    "@giid/lain-mnemo-embeddings": "workspace:*",
+    "@giid/lain-mnemo-inspector": "workspace:*",
+    "commander": "^12.1.0",
+    "kleur": "^4.1.5",
+    "prompts": "^2.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/prompts": "^2.4.9",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

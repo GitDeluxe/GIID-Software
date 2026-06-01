@@ -1,0 +1,56 @@
+{
+  "name": "@giid/lain-mnemo-embeddings",
+  "version": "0.1.0",
+  "description": "Embedding adapters for Mnemo — Ollama, OpenAI, Mock, Custom.",
+  "keywords": ["mnemo", "lain", "giid", "embeddings", "ollama"],
+  "homepage": "https://mnemo.giid.fr",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/giid-fr/mnemo.git",
+    "directory": "packages/embeddings"
+  },
+  "license": "MIT",
+  "author": "Grégory Lucry <greg@giid.fr> (https://giid.fr)",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./ollama": {
+      "types": "./dist/ollama.d.ts",
+      "import": "./dist/ollama.js",
+      "require": "./dist/ollama.cjs"
+    },
+    "./mock": {
+      "types": "./dist/mock.d.ts",
+      "import": "./dist/mock.js",
+      "require": "./dist/mock.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md"],
+  "publishConfig": { "access": "public", "provenance": true },
+  "engines": { "node": ">=20.10.0" },
+  "scripts": {
+    "build": "tsup src/index.ts src/ollama.ts src/mock.ts --format esm,cjs --dts --sourcemap --clean",
+    "dev": "tsup src/index.ts src/ollama.ts src/mock.ts --format esm,cjs --dts --watch",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist .turbo coverage"
+  },
+  "dependencies": {
+    "@giid/lain-mnemo": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

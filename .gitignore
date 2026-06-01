@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Turbo / caches
+.turbo/
+.cache/
+.vite/
+
+# Test / bench
+coverage/
+playwright-report/
+test-results/
+bench-results/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+
+# Mnemo runtime artifacts (local dev databases)
+*.mnemo
+!docs/**/*.mnemo
+!packages/**/fixtures/**/*.mnemo
+
+# Changesets
+.changeset/*.md
+!.changeset/README.md
+!.changeset/config.json

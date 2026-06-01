@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    "biomejs.biome",
+    "qwtel.sqlite-viewer",
+    "alexcvzz.vscode-sqlite",
+    "vitest.explorer",
+    "yoavbls.pretty-ts-errors",
+    "redhat.vscode-yaml",
+    "editorconfig.editorconfig",
+    "github.vscode-github-actions"
+  ]
+}

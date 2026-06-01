@@ -1,0 +1,86 @@
+{
+  "name": "@giid/lain-mnemo",
+  "version": "0.1.0",
+  "description": "Mnemo core engine — SQLite + vectors + provenance. The memory layer of the @giid/lain-* ecosystem.",
+  "keywords": [
+    "mnemo",
+    "lain",
+    "giid",
+    "memory",
+    "sqlite",
+    "embeddings",
+    "ai-memory",
+    "local-first",
+    "local-ai-native"
+  ],
+  "homepage": "https://mnemo.giid.fr",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/giid-fr/mnemo.git",
+    "directory": "packages/core"
+  },
+  "bugs": "https://github.com/giid-fr/mnemo/issues",
+  "license": "AGPL-3.0-or-later",
+  "author": "Grégory Lucry <greg@giid.fr> (https://giid.fr)",
+  "type": "module",
+  "main": "./dist/index.node.cjs",
+  "module": "./dist/index.node.js",
+  "types": "./dist/index.node.d.ts",
+  "exports": {
+    ".": {
+      "browser": {
+        "types": "./dist/index.browser.d.ts",
+        "import": "./dist/index.browser.js",
+        "require": "./dist/index.browser.cjs"
+      },
+      "node": {
+        "types": "./dist/index.node.d.ts",
+        "import": "./dist/index.node.js",
+        "require": "./dist/index.node.cjs"
+      },
+      "default": {
+        "types": "./dist/index.node.d.ts",
+        "import": "./dist/index.node.js",
+        "require": "./dist/index.node.cjs"
+      }
+    },
+    "./schema.sql": "./src/schema.sql",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src/schema.sql", "src/migrations", "README.md"],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=20.10.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:node": "vitest run --environment node",
+    "test:browser": "vitest run --environment happy-dom",
+    "typecheck": "tsc --noEmit",
+    "clean": "rimraf dist .turbo coverage"
+  },
+  "dependencies": {
+    "uuidv7": "^1.0.2"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.7.0",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.2",
+    "@types/sql.js": "^1.4.9",
+    "fast-check": "^3.23.2",
+    "happy-dom": "^15.11.7",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
